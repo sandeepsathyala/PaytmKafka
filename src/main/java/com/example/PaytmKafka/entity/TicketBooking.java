@@ -19,11 +19,13 @@ public class TicketBooking {
     private LocalDate travelDate;
     private double amount;
     private int seats;
+    private String status;
+
 
 
     public TicketBooking(){}
 
-    public TicketBooking(Long id, String userName, String travelFrom, String travelTo, LocalDate travelDate, double amount, int seats) {
+    public TicketBooking(Long id, String userName, String travelFrom, String travelTo, LocalDate travelDate, double amount, int seats, String status) {
         this.id = id;
         this.userName = userName;
         this.travelFrom = travelFrom;
@@ -31,6 +33,7 @@ public class TicketBooking {
         this.travelDate = travelDate;
         this.amount = amount;
         this.seats = seats;
+        this.status = status;
     }
 
     public Long getId() {
@@ -87,5 +90,13 @@ public class TicketBooking {
 
     public void setSeats(int seats) {
         this.seats = seats;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }

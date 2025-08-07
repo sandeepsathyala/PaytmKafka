@@ -15,15 +15,17 @@ public class BillPayment {
     private String billType;
     private String billNumber;
     private double amount;
+    private String status;
 
     public BillPayment(){}
 
-    public BillPayment(Long id, String customerName, String billType, String billNumber, double amount) {
+    public BillPayment(Long id, String customerName, String billType, String billNumber, double amount, String status) {
         this.id = id;
         this.customerName = customerName;
         this.billType = billType;
         this.billNumber = billNumber;
         this.amount = amount;
+        this.status = status;
     }
 
     public Long getId() {
@@ -64,5 +66,13 @@ public class BillPayment {
 
     public void setAmount(double amount) {
         this.amount = amount;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }

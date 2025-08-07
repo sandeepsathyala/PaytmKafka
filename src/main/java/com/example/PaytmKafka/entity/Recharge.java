@@ -2,6 +2,7 @@ package com.example.PaytmKafka.entity;
 
 import com.example.PaytmKafka.dto.RechargeRequestDTO;
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -18,6 +19,8 @@ public class Recharge {
     private double amount;
     private String status;
 
+    @Column(nullable = false, updatable = false)
+    @CreationTimestamp
     private LocalDateTime createdAt;
 
 

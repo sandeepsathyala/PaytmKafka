@@ -1,5 +1,6 @@
 package com.example.PaytmKafka.consumer;
 
+import com.example.PaytmKafka.constants.KafkaConstants;
 import com.example.PaytmKafka.dto.RechargeRequestDTO;
 import com.example.PaytmKafka.service.RechargeService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,9 +13,9 @@ public class RechargeConsumer {
     @Autowired
     private RechargeService rechargeService;
 
-    @KafkaListener(topics = "recharge-topic", groupId = "paytm-group")
-    public void listenRecharge(RechargeRequestDTO dto){
-        System.out.println("Received Recharge Request : " + dto);
+    @KafkaListener(topics = KafkaConstants.TOPIC_RECHARGE, groupId =  KafkaConstants.GROUP_ID_RECHARGE)
+    public void listenRecharge(RechargeRequestDTO dto) {
+        System.out.println("Received Recharge Request: " + dto);
         rechargeService.handleRecharge(dto);
     }
 }

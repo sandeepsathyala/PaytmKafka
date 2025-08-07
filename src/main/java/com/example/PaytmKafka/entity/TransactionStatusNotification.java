@@ -1,12 +1,26 @@
 package com.example.PaytmKafka.entity;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "transaction_status_notification")
 public class TransactionStatusNotification {
-    private String type; // "RECHARGE", "TICKET", "BILL"
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long transactionId;
+    private String type; // "RECHARGE", "TICKET", "BILL"
     private String status;
     private String message;
 
     public TransactionStatusNotification() {}
+
+    public TransactionStatusNotification(String type, Long transactionId, String status, String message) {
+        this.type = type;
+        this.transactionId = transactionId;
+        this.status = status;
+        this.message = message;
+    }
 
     public String getType() {
         return type;
