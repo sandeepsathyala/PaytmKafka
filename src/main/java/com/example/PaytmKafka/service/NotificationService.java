@@ -16,5 +16,4 @@ public class NotificationService {
     public List<TransactionStatusNotification> getAllNotifications() {
         return notificationRepository.findAll();
     }
-
 }
